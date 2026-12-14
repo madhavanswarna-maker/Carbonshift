@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CarbonShift | Sustainable Cloud</title>
+
+    <link rel="stylesheet"
+          href="/style.css?v=30">
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js">
+    </script>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🌱
+        </div>
+
+        <div>
+            <h2>CarbonShift</h2>
+            <p>Intelligent Sustainable Cloud</p>
+        </div>
+
+    </div>
+
+
+    <nav>
+
+        <a class="nav-item active"
+           data-section="dashboard"
+           href="#dashboard">
+            🏠 Dashboard
+        </a>
+
+        <a class="nav-item"
+           data-section="forecast"
+           href="#forecast">
+            📈 Forecast
+        </a>
+
+        <a class="nav-item"
+           data-section="analytics"
+           href="#analytics">
+            📊 Analytics
+        </a>
+
+        <a class="nav-item"
+           data-section="scheduler"
+           href="#scheduler">
+            🤖 Best Schedule
+        </a>
+
+        <a class="nav-item"
+           data-section="datacenters"
+           href="#datacenters">
+            🌍 Data Centers
+        </a>
+
+        <a class="nav-item"
+           data-section="cost"
+           href="#cost">
+            💰 Cost Analysis
+        </a>
+
+        <a class="nav-item"
+           data-section="upload"
+           href="#upload">
+            📤 Upload Dataset
+        </a>
+
+        <a class="nav-item"
+           data-section="insights"
+           href="#insights">
+            🧠 ML Insights
+        </a>
+
+        <a class="nav-item"
+           data-section="reports"
+           href="#reports">
+            📄 Reports
+        </a>
+
+        <a class="nav-item"
+           data-section="settings"
+           href="#settings">
+            ⚙️ Settings
+        </a>
+
+    </nav>
+
+
+    <div class="system-status">
+
+        <span class="status-dot"></span>
+
+        <div>
+            <strong id="apiStatusText">
+                Checking...
+            </strong>
+
+            <small>
+                CarbonShift Platform
+            </small>
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main-content">
+
+
+<header class="topbar">
+
+    <div>
+
+        <h1 id="pageTitle">
+            Dashboard
+        </h1>
+
+        <p id="pageSubtitle">
+            Intelligent carbon-aware cloud workload management
+        </p>
+
+    </div>
+
+
+    <button
+        class="refresh-btn"
+        onclick="location.reload()">
+
+        ↻ Refresh
+
+    </button>
+
+</header>
+
+
+<div id="globalMessage"
+     class="global-message hidden">
+</div>
+
+
+<!-- =========================================================
+     DASHBOARD
+========================================================= -->
+
+<section id="dashboard"
+         class="page-section active-section">
+
+
+    <div class="hero">
+
+        <div>
+
+            <span class="eyebrow">
+                CARBON-AWARE COMPUTING
+            </span>
+
+            <h2>
+                Make every workload
+                <span>greener.</span>
+            </h2>
+
+            <p>
+                Predict carbon emissions and intelligently
+                schedule cloud workloads using machine
+                learning, renewable energy and cloud cost
+                information.
+            </p>
+
+        </div>
+
+        <div class="hero-co2">
+            CO₂
+        </div>
+
+    </div>
+
+
+    <!-- KPI -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <span class="card-icon">
+                🌱
+            </span>
+
+            <div>
+
+                <small>
+                    PREDICTED CARBON
+                </small>
+
+                <strong id="carbonValue">
+                    --
+                </strong>
+
+                <em>
+                    gCO₂
+                </em>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <span class="card-icon">
+                ◷
+            </span>
+
+            <div>
+
+                <small>
+                    TASK DURATION
+                </small>
+
+                <strong id="durationValue">
+                    --
+                </strong>
+
+                <em>
+                    minutes
+                </em>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <span class="card-icon">
+                ✓
+            </span>
+
+            <div>
+
+                <small>
+                    DEADLINE STATUS
+                </small>
+
+                <strong id="statusValue">
+                    --
+                </strong>
+
+                <em>
+                    feasibility
+                </em>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <span class="card-icon">
+                ↗
+            </span>
+
+            <div>
+
+                <small>
+                    MODEL ACCURACY
+                </small>
+
+                <strong id="dashboardR2">
+                    --
+                </strong>
+
+                <em>
+                    R² score
+                </em>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-grid">
+
+
+        <!-- WORKLOAD -->
+
+        <div class="panel">
+
+            <div class="section-head">
+
+                <div>
+
+                    <span class="eyebrow">
+                        WORKLOAD CONFIGURATION
+                    </span>
+
+                    <h2>
+                        Analyze a Cloud Workload
+                    </h2>
+
+                    <p>
+                        Enter workload and data-center information.
+                    </p>
+
+                </div>
+
+                <span class="badge">
+                    ML POWERED
+                </span>
+
+            </div>
+
+
+            <div class="form-grid">
+
+
+                <label>
+                    CPU Required (%)
+
+                    <input
+                        id="cpu"
+                        type="number"
+                        value="60"
+                        min="0"
+                        max="100">
+                </label>
+
+
+                <label>
+                    Memory Required (%)
+
+                    <input
+                        id="memory"
+                        type="number"
+                        value="50"
+                        min="0"
+                        max="100">
+                </label>
+
+
+                <label>
+                    Storage (GB)
+
+                    <input
+                        id="storage"
+                        type="number"
+                        value="20"
+                        min="0">
+                </label>
+
+
+                <label>
+                    Duration (minutes)
+
+                    <input
+                        id="duration"
+                        type="number"
+                        value="30"
+                        min="1">
+                </label>
+
+
+                <label>
+                    Priority
+
+                    <select id="priority">
+
+                        <option value="1">
+                            1 - High
+                        </option>
+
+                        <option value="2"
+                                selected>
+                            2 - Medium
+                        </option>
+
+                        <option value="3">
+                            3 - Low
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <label>
+                    Deadline (minutes)
+
+                    <input
+                        id="deadline"
+                        type="number"
+                        value="60"
+                        min="1">
+                </label>
+
+
+                <label>
+                    Power (Watts)
+
+                    <input
+                        id="power"
+                        type="number"
+                        value="250"
+                        min="1">
+                </label>
+
+
+                <label>
+                    Carbon Intensity (gCO₂/kWh)
+
+                    <input
+                        id="carbonIntensity"
+                        type="number"
+                        value="400"
+                        min="0">
+                </label>
+
+
+                <label>
+                    Renewable Energy (%)
+
+                    <input
+                        id="renewable"
+                        type="number"
+                        value="30"
+                        min="0"
+                        max="100">
+                </label>
+
+
+                <label>
+                    PUE
+
+                    <input
+                        id="pue"
+                        type="number"
+                        value="1.3"
+                        min="1"
+                        step="0.01">
+                </label>
+
+            </div>
+
+
+            <div class="actions">
+
+                <button
+                    id="predictBtn"
+                    class="primary">
+                    🌱 Predict Carbon
+                </button>
+
+                <button
+                    id="scheduleBtn"
+                    class="secondary">
+                    🤖 Find Best Schedule
+                </button>
+
+            </div>
+
+
+            <div id="result"
+                 class="result">
+
+                Predicted Carbon: --
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK SCHEDULE -->
+
+        <div class="panel">
+
+            <div class="section-head">
+
+                <div>
+
+                    <span class="eyebrow">
+                        INTELLIGENT SCHEDULER
+                    </span>
+
+                    <h2>
+                        Recommended Execution
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="recommendation">
+
+                <div>
+                    <small>Region</small>
+                    <strong id="schedulerRegion">--</strong>
+                </div>
+
+                <div>
+                    <small>Data Center</small>
+                    <strong id="schedulerDataCenter">--</strong>
+                </div>
+
+                <div>
+                    <small>Instance</small>
+                    <strong id="schedulerInstance">--</strong>
+                </div>
+
+                <div>
+                    <small>Predicted Carbon</small>
+                    <strong id="schedulerCarbon">--</strong>
+                </div>
+
+                <div>
+                    <small>Estimated Cost</small>
+                    <strong id="schedulerCost">--</strong>
+                </div>
+
+                <div>
+                    <small>Renewable</small>
+                    <strong id="schedulerRenewable">--</strong>
+                </div>
+
+                <div>
+                    <small>Carbon Intensity</small>
+                    <strong id="schedulerIntensity">--</strong>
+                </div>
+
+                <div>
+                    <small>Deadline</small>
+                    <strong id="schedulerDeadline">--</strong>
+                </div>
+
+            </div>
+
+
+            <div id="whySchedule"
+                 class="why-box">
+
+                <h3>
+                    💡 Why this schedule?
+                </h3>
+
+                <p>
+                    Run "Find Best Schedule" to see
+                    the explanation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HIGH CARBON -->
+
+    <div class="panel">
+
+        <div class="section-head">
+
+            <div>
+
+                <h2>
+                    🔴 High Carbon Tasks
+                </h2>
+
+                <p>
+                    Tasks above the dataset's 75th-percentile
+                    carbon threshold.
+                </p>
+
+            </div>
+
+            <div class="threshold-box">
+
+                75th percentile:
+                <strong id="dashboardThreshold">
+                    --
+                </strong>
+
+                gCO₂
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Task</th>
+                        <th>Carbon</th>
+                        <th>Region</th>
+                        <th>Duration</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="dashboardHighCarbonTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+<!-- =========================================================
+     FORECAST
+========================================================= -->
+
+<section id="forecast"
+         class="page-section">
+
+    <div class="panel">
+
+        <div class="section-head">
+
+            <div>
+
+                <span class="eyebrow">
+                    FORECAST
+                </span>
+
+                <h2>
+                    7-Day Carbon Forecast
+                </h2>
+
+                <p>
+                    A short-term estimate based on recent
+                    historical carbon trends.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="chart-box large">
+
+            <canvas id="forecastChart"></canvas>
+
+        </div>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Date</th>
+                        <th>Forecast Carbon</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="forecastTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     ANALYTICS
+========================================================= -->
+
+<section id="analytics"
+         class="page-section">
+
+
+    <div class="cards">
+
+        <div class="card">
+            <div>
+                <small>TOTAL TASKS</small>
+                <strong id="analyticsTasks">--</strong>
+                <em>workloads</em>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <small>AVERAGE CARBON</small>
+                <strong id="analyticsCarbon">--</strong>
+                <em>gCO₂</em>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <small>AVERAGE ENERGY</small>
+                <strong id="analyticsEnergy">--</strong>
+                <em>kWh</em>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <small>RENEWABLE ENERGY</small>
+                <strong id="analyticsRenewable">--</strong>
+                <em>%</em>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <small>HIGH CARBON TASKS</small>
+                <strong id="analyticsHighCarbon">--</strong>
+                <em>above P75</em>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <small>P75 THRESHOLD</small>
+                <strong id="analyticsThreshold">--</strong>
+                <em>gCO₂</em>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="chart-grid">
+
+        <div class="panel chart-box">
+
+            <h2>
+                Carbon Emission Trend
+            </h2>
+
+            <canvas id="carbonTrendChart"></canvas>
+
+        </div>
+
+
+        <div class="panel chart-box">
+
+            <h2>
+                Carbon by Region
+            </h2>
+
+            <canvas id="regionCarbonChart"></canvas>
+
+        </div>
+
+
+        <div class="panel chart-box">
+
+            <h2>
+                Energy by Region
+            </h2>
+
+            <canvas id="energyRegionChart"></canvas>
+
+        </div>
+
+
+        <div class="panel chart-box">
+
+            <h2>
+                Renewable Energy by Region
+            </h2>
+
+            <canvas id="renewableRegionChart"></canvas>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="section-head">
+
+            <div>
+
+                <h2>
+                    🔴 High Carbon Tasks
+                </h2>
+
+                <p>
+                    Top tasks above the 75th percentile.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Task ID</th>
+                        <th>Carbon</th>
+                        <th>Region</th>
+                        <th>Duration</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="analyticsHighCarbonTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SCHEDULER
+========================================================= -->
+
+<section id="scheduler"
+         class="page-section">
+
+    <div class="panel">
+
+        <span class="eyebrow">
+            CARBON + COST + DEADLINE
+        </span>
+
+        <h2>
+            Intelligent Scheduler
+        </h2>
+
+        <p>
+            Use the workload values from the Dashboard
+            and find a suitable execution option.
+        </p>
+
+
+        <button
+            id="schedulerPageBtn"
+            class="primary">
+
+            🤖 Find Best Schedule
+
+        </button>
+
+
+        <div id="schedulerFullResult"
+             class="schedule-full">
+
+            No schedule generated yet.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     DATA CENTERS
+========================================================= -->
+
+<section id="datacenters"
+         class="page-section">
+
+    <div class="panel">
+
+        <div class="section-head">
+
+            <div>
+
+                <span class="eyebrow">
+                    CLOUD ENVIRONMENT
+                </span>
+
+                <h2>
+                    Data Center Profiles
+                </h2>
+
+                <p>
+                    Consistent environmental profiles mapped
+                    to AWS regions.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="chart-box large">
+
+            <canvas id="datacenterChart"></canvas>
+
+        </div>
+
+
+        <div id="datacenterCards"
+             class="dc-grid">
+        </div>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Region</th>
+                        <th>Data Center</th>
+                        <th>Carbon Intensity</th>
+                        <th>Renewable</th>
+                        <th>PUE</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="datacenterTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     COST
+========================================================= -->
+
+<section id="cost"
+         class="page-section">
+
+    <div class="panel">
+
+        <span class="eyebrow">
+            CLOUD ECONOMICS
+        </span>
+
+        <h2>
+            Cost Comparison
+        </h2>
+
+        <p>
+            Compare execution cost across AWS regions
+            and instance types.
+        </p>
+
+
+        <div class="chart-box large">
+
+            <canvas id="costChart"></canvas>
+
+        </div>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Region</th>
+                        <th>Instance</th>
+                        <th>Hourly Cost</th>
+                        <th>Monthly Estimate</th>
+                        <th>Carbon Intensity</th>
+                        <th>Renewable</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="costTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     UPLOAD
+========================================================= -->
+
+<section id="upload"
+         class="page-section">
+
+    <div class="panel">
+
+        <span class="eyebrow">
+            DATA ANALYSIS
+        </span>
+
+        <h2>
+            Upload & Analyze CSV
+        </h2>
+
+        <p>
+            Upload any CSV and CarbonShift will automatically
+            inspect its structure and calculate useful
+            sustainability statistics.
+        </p>
+
+
+        <div class="upload-area">
+
+            <input
+                type="file"
+                id="datasetFile"
+                accept=".csv">
+
+            <button
+                id="uploadBtn"
+                class="primary">
+
+                📤 Upload & Analyze
+
+            </button>
+
+            <p id="uploadStatus">
+                No file selected.
+            </p>
+
+        </div>
+
+
+        <div id="uploadSummary"
+             class="upload-summary hidden">
+
+            <div class="upload-cards">
+
+                <div>
+                    <small>ROWS</small>
+                    <strong id="uploadRows">--</strong>
+                </div>
+
+                <div>
+                    <small>COLUMNS</small>
+                    <strong id="uploadColumns">--</strong>
+                </div>
+
+                <div>
+                    <small>MISSING VALUES</small>
+                    <strong id="uploadMissing">--</strong>
+                </div>
+
+                <div>
+                    <small>AVERAGE CARBON</small>
+                    <strong id="uploadCarbon">--</strong>
+                </div>
+
+                <div>
+                    <small>75TH PERCENTILE</small>
+                    <strong id="uploadP75">--</strong>
+                </div>
+
+                <div>
+                    <small>HIGH CARBON TASKS</small>
+                    <strong id="uploadHighCarbon">--</strong>
+                </div>
+
+            </div>
+
+
+            <div class="panel inner-panel">
+
+                <h3>
+                    🔎 Automatically Detected Columns
+                </h3>
+
+                <div id="detectedColumns">
+                </div>
+
+            </div>
+
+
+            <div class="chart-box large">
+
+                <h3>
+                    Uploaded Carbon Distribution
+                </h3>
+
+                <canvas id="uploadCarbonChart"></canvas>
+
+            </div>
+
+
+            <div class="panel inner-panel">
+
+                <h3>
+                    📊 Numeric Column Analysis
+                </h3>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Column</th>
+                                <th>Average</th>
+                                <th>Minimum</th>
+                                <th>Maximum</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="uploadNumericTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel inner-panel">
+
+                <h3>
+                    👀 Uploaded Data Preview
+                </h3>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead id="uploadPreviewHead">
+                        </thead>
+
+                        <tbody id="uploadPreviewBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     ML INSIGHTS
+========================================================= -->
+
+<section id="insights"
+         class="page-section">
+
+    <div class="cards">
+
+        <div class="card">
+            <div>
+                <small>R² SCORE</small>
+                <strong id="mlR2">--</strong>
+                <em>explained variance</em>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <small>MAE</small>
+                <strong id="mlMAE">--</strong>
+                <em>average absolute error</em>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <small>RMSE</small>
+                <strong id="mlRMSE">--</strong>
+                <em>larger errors weighted</em>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <small>DATASET ROWS</small>
+                <strong id="mlRows">--</strong>
+                <em>evaluation data</em>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="panel chart-box large">
+
+        <h2>
+            Feature Importance
+        </h2>
+
+        <canvas id="featureImportanceChart"></canvas>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     REPORTS
+========================================================= -->
+
+<section id="reports"
+         class="page-section">
+
+    <div class="panel">
+
+        <div class="section-head">
+
+            <div>
+
+                <span class="eyebrow">
+                    SUSTAINABILITY REPORT
+                </span>
+
+                <h2>
+                    CarbonShift Project Report
+                </h2>
+
+                <p id="reportGenerated">
+                    --
+                </p>
+
+            </div>
+
+            <button
+                id="downloadReportBtn"
+                class="primary">
+
+                ⬇ Download Report
+
+            </button>
+
+        </div>
+
+
+        <div class="report-cards">
+
+            <div>
+                <small>Total Tasks</small>
+                <strong id="reportTasks">--</strong>
+            </div>
+
+            <div>
+                <small>Average Carbon</small>
+                <strong id="reportCarbon">--</strong>
+            </div>
+
+            <div>
+                <small>Average Energy</small>
+                <strong id="reportEnergy">--</strong>
+            </div>
+
+            <div>
+                <small>Renewable</small>
+                <strong id="reportRenewable">--</strong>
+            </div>
+
+            <div>
+                <small>R²</small>
+                <strong id="reportR2">--</strong>
+            </div>
+
+            <div>
+                <small>MAE</small>
+                <strong id="reportMAE">--</strong>
+            </div>
+
+            <div>
+                <small>RMSE</small>
+                <strong id="reportRMSE">--</strong>
+            </div>
+
+            <div>
+                <small>High Carbon Tasks</small>
+                <strong id="reportHighCarbon">--</strong>
+            </div>
+
+        </div>
+
+
+        <div id="reportSummary"
+             class="report-box">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SETTINGS
+========================================================= -->
+
+<section id="settings"
+         class="page-section">
+
+    <div class="panel">
+
+        <span class="eyebrow">
+            CONFIGURATION
+        </span>
+
+        <h2>
+            Scheduler Settings
+        </h2>
+
+
+        <div class="settings-grid">
+
+            <label class="setting-row">
+
+                <span>
+
+                    <strong>
+                        Carbon-aware scheduling
+                    </strong>
+
+                    <small>
+                        Include environmental impact.
+                    </small>
+
+                </span>
+
+                <input
+                    id="settingCarbon"
+                    type="checkbox"
+                    checked>
+
+            </label>
+
+
+            <label class="setting-row">
+
+                <span>
+
+                    <strong>
+                        Cost optimization
+                    </strong>
+
+                    <small>
+                        Include cloud execution cost.
+                    </small>
+
+                </span>
+
+                <input
+                    id="settingCost"
+                    type="checkbox"
+                    checked>
+
+            </label>
+
+
+            <label class="setting-row">
+
+                <span>
+
+                    <strong>
+                        Deadline checking
+                    </strong>
+
+                    <small>
+                        Reject options that miss the deadline.
+                    </small>
+
+                </span>
+
+                <input
+                    id="settingDeadline"
+                    type="checkbox"
+                    checked>
+
+            </label>
+
+        </div>
+
+
+        <div class="weight-grid">
+
+            <label>
+
+                Carbon Weight (%)
+
+                <input
+                    id="carbonWeight"
+                    type="number"
+                    min="0"
+                    max="100"
+                    value="70">
+
+            </label>
+
+
+            <label>
+
+                Cost Weight (%)
+
+                <input
+                    id="costWeight"
+                    type="number"
+                    min="0"
+                    max="100"
+                    value="30">
+
+            </label>
+
+        </div>
+
+
+        <p class="weight-note">
+            Carbon Weight + Cost Weight must equal 100%.
+        </p>
+
+
+        <div class="actions">
+
+            <button
+                id="saveSettingsBtn"
+                class="primary">
+
+                💾 Save Settings
+
+            </button>
+
+            <button
+                id="resetHistoryBtn"
+                class="danger">
+
+                🗑 Reset Activity History
+
+            </button>
+
+        </div>
+
+
+        <p id="settingsMessage">
+        </p>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<script src="/script.js?v=30"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,21 @@
+region_code,instance_type,vcpus,memory_gb,on_demand_usd_per_hour,monthly_estimate_usd_730h,region_name,geography
+us-east-1,t3.micro,2,1,0.0104,7.59,US East (N. Virginia),North America
+us-east-1,t3.small,2,2,0.0208,15.18,US East (N. Virginia),North America
+us-east-1,t3.medium,2,4,0.0416,30.37,US East (N. Virginia),North America
+us-east-1,m5.large,2,8,0.096,70.08,US East (N. Virginia),North America
+us-west-2,t3.micro,2,1,0.0104,7.59,US West (Oregon),North America
+us-west-2,t3.small,2,2,0.0208,15.18,US West (Oregon),North America
+us-west-2,t3.medium,2,4,0.0418,30.51,US West (Oregon),North America
+us-west-2,m5.large,2,8,0.096,70.08,US West (Oregon),North America
+eu-west-1,t3.micro,2,1,0.0114,8.32,Europe (Ireland),Europe
+eu-west-1,t3.small,2,2,0.0228,16.64,Europe (Ireland),Europe
+eu-west-1,t3.medium,2,4,0.0456,33.29,Europe (Ireland),Europe
+eu-west-1,m5.large,2,8,0.107,78.11,Europe (Ireland),Europe
+ap-south-1,t3.micro,2,1,0.0117,8.54,Asia Pacific (Mumbai),Asia Pacific
+ap-south-1,t3.small,2,2,0.0234,17.08,Asia Pacific (Mumbai),Asia Pacific
+ap-south-1,t3.medium,2,4,0.0468,34.16,Asia Pacific (Mumbai),Asia Pacific
+ap-south-1,m5.large,2,8,0.107,78.11,Asia Pacific (Mumbai),Asia Pacific
+ap-southeast-1,t3.micro,2,1,0.0116,8.47,Asia Pacific (Singapore),Asia Pacific
+ap-southeast-1,t3.small,2,2,0.0232,16.94,Asia Pacific (Singapore),Asia Pacific
+ap-southeast-1,t3.medium,2,4,0.0464,33.87,Asia Pacific (Singapore),Asia Pacific
+ap-southeast-1,m5.large,2,8,0.108,78.84,Asia Pacific (Singapore),Asia Pacific

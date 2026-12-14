@@ -1,0 +1,1452 @@
+/* ============================================================
+   CARBONSHIFT PROFESSIONAL DASHBOARD
+============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #f5f7f8;
+    color: #17352b;
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+}
+
+
+/* ============================================================
+   SIDEBAR
+============================================================ */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 255px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #083d2b,
+            #062f23
+        );
+
+    color: white;
+
+    padding: 22px 14px;
+
+    overflow-y: auto;
+
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+    margin-bottom: 28px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 13px;
+
+    background: #d9f99d;
+
+    font-size: 25px;
+}
+
+.brand h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.brand p {
+    margin: 3px 0 0;
+    color: #b8d8cb;
+    font-size: 12px;
+}
+
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-item {
+    color: #dcebe5;
+    text-decoration: none;
+
+    padding: 13px 14px;
+
+    border-radius: 11px;
+
+    transition: 0.2s;
+
+    font-size: 14px;
+}
+
+.nav-item:hover {
+    background: rgba(255,255,255,0.09);
+}
+
+.nav-item.active {
+    background: #18734f;
+    color: white;
+
+    box-shadow:
+        inset 3px 0 0 #c6f36b;
+}
+
+.system-status {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 18px;
+
+    padding: 12px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 11px;
+
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+
+.system-status strong {
+    display: block;
+    font-size: 12px;
+}
+
+.system-status small {
+    color: #a7c5ba;
+    font-size: 11px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #56e39f;
+
+    display: inline-block;
+}
+
+
+/* ============================================================
+   MAIN
+============================================================ */
+
+.main-content {
+    margin-left: 255px;
+    min-height: 100vh;
+
+    padding: 28px 32px 60px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 31px;
+    color: #143d2e;
+}
+
+.topbar p {
+    margin: 7px 0 0;
+    color: #6a8178;
+}
+
+.refresh-btn {
+    border: 1px solid #d4ded9;
+    background: white;
+
+    padding: 11px 18px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+.global-message {
+    padding: 12px 15px;
+    margin-bottom: 15px;
+
+    border-radius: 9px;
+    background: #e9f8ef;
+    color: #17633e;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ============================================================
+   SECTIONS
+============================================================ */
+
+.page-section {
+    display: none;
+}
+
+.page-section.active-section {
+    display: block;
+}
+
+
+/* ============================================================
+   HERO
+============================================================ */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 205px;
+
+    padding: 35px 38px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #18563f,
+            #28765a
+        );
+
+    color: white;
+
+    margin-bottom: 22px;
+
+    box-shadow:
+        0 15px 35px rgba(20,80,55,0.15);
+}
+
+.hero h2 {
+    font-size: 34px;
+    margin: 12px 0;
+    max-width: 700px;
+}
+
+.hero h2 span {
+    color: #d4f49a;
+}
+
+.hero p {
+    max-width: 720px;
+    line-height: 1.7;
+    color: #e1eee8;
+}
+
+.eyebrow {
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #4c956c;
+}
+
+.hero .eyebrow {
+    color: #d2edbd;
+}
+
+.hero-co2 {
+    position: absolute;
+
+    right: 45px;
+    bottom: 25px;
+
+    font-size: 90px;
+    font-weight: 900;
+
+    color: rgba(255,255,255,0.10);
+
+    letter-spacing: -6px;
+}
+
+
+/* ============================================================
+   CARDS
+============================================================ */
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 17px;
+
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+
+    border: 1px solid #e0e7e4;
+
+    border-radius: 17px;
+
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    box-shadow:
+        0 6px 20px rgba(30,70,55,0.05);
+}
+
+.card-icon {
+    width: 43px;
+    height: 43px;
+
+    border-radius: 12px;
+
+    display: grid;
+    place-items: center;
+
+    background: #eef7f0;
+
+    font-size: 20px;
+}
+
+.card small {
+    display: block;
+
+    color: #788d85;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.8px;
+}
+
+.card strong {
+    display: inline-block;
+
+    margin-top: 6px;
+
+    font-size: 26px;
+
+    color: #123f2e;
+}
+
+.card em {
+    color: #71857d;
+    font-size: 12px;
+    font-style: normal;
+}
+
+
+/* ============================================================
+   PANELS
+============================================================ */
+
+.panel {
+    background: white;
+
+    border: 1px solid #e0e7e4;
+
+    border-radius: 18px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 6px 20px rgba(30,70,55,0.045);
+}
+
+.panel h2 {
+    margin: 5px 0 8px;
+    color: #123f2e;
+}
+
+.panel p {
+    color: #70837c;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    margin-bottom: 20px;
+}
+
+.badge {
+    background: #eef7df;
+    color: #54722e;
+
+    border-radius: 30px;
+
+    padding: 7px 11px;
+
+    font-size: 10px;
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   DASHBOARD GRID
+============================================================ */
+
+.dashboard-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(320px, 0.8fr);
+
+    gap: 20px;
+}
+
+
+/* ============================================================
+   FORMS
+============================================================ */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.form-grid label,
+.weight-grid label {
+    color: #315447;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+
+    margin-top: 7px;
+
+    padding: 12px 13px;
+
+    border: 1px solid #ccd9d4;
+
+    border-radius: 9px;
+
+    background: #fbfcfc;
+
+    font-size: 14px;
+
+    color: #173d30;
+
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #3b8f67;
+
+    box-shadow:
+        0 0 0 3px rgba(59,143,103,0.10);
+}
+
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+button {
+    font-family: inherit;
+}
+
+.primary,
+.secondary,
+.danger {
+    border: 0;
+
+    padding: 12px 17px;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-weight: 700;
+}
+
+.primary {
+    background: #18734f;
+    color: white;
+}
+
+.primary:hover {
+    background: #115d40;
+}
+
+.secondary {
+    background: #e9f2ee;
+    color: #17633f;
+}
+
+.danger {
+    background: #fbe9e9;
+    color: #a72c2c;
+}
+
+
+/* ============================================================
+   RESULTS
+============================================================ */
+
+.result {
+    margin-top: 18px;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    background: #f0f8f3;
+
+    border-left: 4px solid #32936a;
+
+    color: #245642;
+}
+
+.recommendation {
+    display: grid;
+    gap: 13px;
+}
+
+.recommendation > div {
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #edf1ef;
+}
+
+.recommendation small {
+    display: block;
+    color: #81928c;
+}
+
+.recommendation strong {
+    display: block;
+    margin-top: 3px;
+    color: #163f30;
+}
+
+.why-box {
+    margin-top: 20px;
+
+    padding: 16px;
+
+    border-radius: 12px;
+
+    background: #f2f8f4;
+
+    border: 1px solid #dcece3;
+}
+
+.why-box h3 {
+    margin-top: 0;
+    color: #17633f;
+}
+
+.why-box li {
+    margin: 6px 0;
+    color: #49665a;
+}
+
+.threshold-box {
+    padding: 9px 12px;
+
+    background: #fff5f1;
+
+    border-radius: 9px;
+
+    color: #8a4b3e;
+
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   CHARTS
+============================================================ */
+
+.chart-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.chart-box {
+    min-height: 350px;
+}
+
+.chart-box.large {
+    min-height: 430px;
+}
+
+.chart-box canvas {
+    width: 100% !important;
+    height: 300px !important;
+}
+
+.chart-box.large canvas {
+    height: 380px !important;
+}
+
+
+/* ============================================================
+   TABLE
+============================================================ */
+
+.table-wrap {
+    width: 100%;
+
+    overflow-x: auto;
+
+    margin-top: 18px;
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 650px;
+}
+
+th {
+    text-align: left;
+
+    padding: 12px;
+
+    background: #f1f6f3;
+
+    color: #315b49;
+
+    font-size: 12px;
+}
+
+td {
+    padding: 12px;
+
+    border-bottom: 1px solid #edf1ef;
+
+    color: #4c665c;
+
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #f7fbf8;
+}
+
+
+/* ============================================================
+   DATA CENTER
+============================================================ */
+
+.dc-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+
+    margin: 20px 0;
+}
+
+.dc-card {
+    padding: 17px;
+
+    border-radius: 13px;
+
+    background: #f5f9f6;
+
+    border: 1px solid #e0ebe5;
+}
+
+.dc-card h3 {
+    margin-top: 0;
+    color: #164a36;
+}
+
+.dc-card p {
+    margin: 6px 0;
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   UPLOAD
+============================================================ */
+
+.upload-area {
+    border: 2px dashed #bcd4c8;
+
+    background: #f7fbf8;
+
+    padding: 30px;
+
+    border-radius: 14px;
+
+    text-align: center;
+}
+
+.upload-area input {
+    max-width: 500px;
+    margin: 0 auto 15px;
+}
+
+.upload-summary {
+    margin-top: 22px;
+}
+
+.upload-cards,
+.report-cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-bottom: 20px;
+}
+
+.upload-cards > div,
+.report-cards > div {
+    padding: 17px;
+
+    border-radius: 12px;
+
+    background: #f5f9f6;
+
+    border: 1px solid #e0ebe5;
+}
+
+.upload-cards small,
+.report-cards small {
+    display: block;
+
+    color: #758981;
+
+    font-size: 10px;
+
+    font-weight: 800;
+}
+
+.upload-cards strong,
+.report-cards strong {
+    display: block;
+
+    margin-top: 7px;
+
+    font-size: 20px;
+
+    color: #164a36;
+}
+
+.inner-panel {
+    box-shadow: none;
+    background: #fbfcfb;
+}
+
+
+/* ============================================================
+   REPORT
+============================================================ */
+
+.report-box {
+    padding: 22px;
+
+    background: #f3f8f5;
+
+    border-radius: 14px;
+
+    line-height: 1.8;
+
+    color: #35594b;
+}
+
+.report-cards {
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+}
+
+
+/* ============================================================
+   SETTINGS
+============================================================ */
+
+.settings-grid {
+    display: grid;
+
+    gap: 13px;
+
+    margin: 20px 0;
+}
+
+.setting-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 17px;
+
+    background: #f7faf8;
+
+    border: 1px solid #e0ebe5;
+
+    border-radius: 11px;
+}
+
+.setting-row strong {
+    display: block;
+}
+
+.setting-row small {
+    display: block;
+    margin-top: 4px;
+    color: #758981;
+}
+
+.setting-row input {
+    width: 20px;
+    height: 20px;
+}
+
+.weight-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+.weight-note {
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 1100px) {
+
+    .cards {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .dashboard-grid,
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dc-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .upload-cards,
+    .report-cards {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 750px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .system-status {
+        position: static;
+        margin-top: 15px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    .hero-co2 {
+        display: none;
+    }
+
+    .cards,
+    .form-grid,
+    .weight-grid,
+    .dc-grid,
+    .upload-cards,
+    .report-cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* =========================================================
+   CARBONSHIFT - COMPLETE DASHBOARD HOVER EFFECTS
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. SIDEBAR NAVIGATION
+   --------------------------------------------------------- */
+
+.nav-item {
+    transition:
+        background-color 0.20s ease,
+        color 0.20s ease,
+        transform 0.20s ease,
+        box-shadow 0.20s ease;
+}
+
+.nav-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.nav-item.active {
+    transition:
+        background-color 0.20s ease,
+        box-shadow 0.20s ease;
+}
+
+
+/* ---------------------------------------------------------
+   2. DASHBOARD KPI CARDS
+   --------------------------------------------------------- */
+
+.card {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.10);
+
+    border-color: rgba(22, 101, 52, 0.25);
+}
+
+
+/* ---------------------------------------------------------
+   3. CARD NUMBERS
+   --------------------------------------------------------- */
+
+.card strong {
+    transition:
+        transform 0.25s ease,
+        color 0.25s ease;
+}
+
+.card:hover strong {
+    transform: scale(1.04);
+}
+
+
+/* ---------------------------------------------------------
+   4. PANELS
+   --------------------------------------------------------- */
+
+.panel {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.panel:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.09);
+
+    border-color:
+        rgba(22, 101, 52, 0.20);
+}
+
+
+/* ---------------------------------------------------------
+   5. CHART BOXES
+   --------------------------------------------------------- */
+
+.chart-box,
+.chart-panel {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.chart-box:hover,
+.chart-panel:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.10);
+
+    border-color:
+        rgba(22, 101, 52, 0.25);
+}
+
+
+/* ---------------------------------------------------------
+   6. CHART CANVAS
+   --------------------------------------------------------- */
+
+.chart-box canvas,
+.chart-panel canvas {
+    transition:
+        transform 0.20s ease;
+}
+
+.chart-box:hover canvas,
+.chart-panel:hover canvas {
+    transform: scale(1.01);
+}
+
+
+/* ---------------------------------------------------------
+   7. BUTTONS
+   --------------------------------------------------------- */
+
+button {
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+button:active {
+    transform: translateY(0);
+
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.10);
+}
+
+
+/* ---------------------------------------------------------
+   8. PRIMARY BUTTON
+   --------------------------------------------------------- */
+
+.primary:hover {
+    box-shadow:
+        0 7px 18px rgba(22, 101, 52, 0.25);
+}
+
+
+/* ---------------------------------------------------------
+   9. SECONDARY BUTTON
+   --------------------------------------------------------- */
+
+.secondary:hover {
+    box-shadow:
+        0 7px 18px rgba(0, 0, 0, 0.10);
+}
+
+
+/* ---------------------------------------------------------
+   10. DANGER BUTTON
+   --------------------------------------------------------- */
+
+.danger:hover {
+    box-shadow:
+        0 7px 18px rgba(180, 30, 30, 0.18);
+}
+
+
+/* ---------------------------------------------------------
+   11. FORM INPUTS
+   --------------------------------------------------------- */
+
+input,
+select,
+textarea {
+    transition:
+        border-color 0.20s ease,
+        box-shadow 0.20s ease,
+        transform 0.20s ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color:
+        rgba(22, 101, 52, 0.45);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    transform: translateY(-1px);
+
+    border-color:
+        #166534;
+
+    box-shadow:
+        0 0 0 3px rgba(22, 101, 52, 0.10);
+
+    outline: none;
+}
+
+
+/* ---------------------------------------------------------
+   12. TABLE ROW HOVER
+   --------------------------------------------------------- */
+
+table tbody tr {
+    transition:
+        background-color 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+table tbody tr:hover {
+    background-color:
+        rgba(22, 101, 52, 0.055);
+
+    transform: translateX(3px);
+
+    box-shadow:
+        inset 3px 0 0 #166534;
+}
+
+
+/* ---------------------------------------------------------
+   13. TABLE CELLS
+   --------------------------------------------------------- */
+
+table td {
+    transition:
+        color 0.18s ease;
+}
+
+table tbody tr:hover td {
+    color: #123c2a;
+}
+
+
+/* ---------------------------------------------------------
+   14. RESULT BOXES
+   --------------------------------------------------------- */
+
+.result {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.result:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.09);
+}
+
+
+/* ---------------------------------------------------------
+   15. BIG CARBON VALUE
+   --------------------------------------------------------- */
+
+.big-value {
+    transition:
+        transform 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+.result:hover .big-value {
+    transform: scale(1.04);
+
+    text-shadow:
+        0 4px 15px rgba(22, 101, 52, 0.18);
+}
+
+
+/* ---------------------------------------------------------
+   16. REPORT BOX
+   --------------------------------------------------------- */
+
+.report-box {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.report-box:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.09);
+
+    border-color:
+        rgba(22, 101, 52, 0.25);
+}
+
+
+/* ---------------------------------------------------------
+   17. SETTINGS CARDS
+   --------------------------------------------------------- */
+
+.settings-grid > * {
+    transition:
+        transform 0.20s ease,
+        box-shadow 0.20s ease;
+}
+
+.settings-grid > *:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ---------------------------------------------------------
+   18. HEALTH STATUS BOX
+   --------------------------------------------------------- */
+
+.health-box {
+    transition:
+        transform 0.20s ease,
+        box-shadow 0.20s ease;
+}
+
+.health-box:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ---------------------------------------------------------
+   19. REFRESH BUTTON
+   --------------------------------------------------------- */
+
+.refresh-btn {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.20s ease;
+}
+
+.refresh-btn:hover {
+    transform: rotate(2deg) translateY(-2px);
+
+    box-shadow:
+        0 6px 15px rgba(0, 0, 0, 0.10);
+}
+
+
+/* ---------------------------------------------------------
+   20. SECTION HEADINGS
+   --------------------------------------------------------- */
+
+.section-head h2,
+.panel h2,
+.chart-box h3,
+.chart-panel h3 {
+    transition:
+        color 0.20s ease;
+}
+
+.panel:hover h2,
+.chart-box:hover h3,
+.chart-panel:hover h3 {
+    color: #166534;
+}
+
+
+/* ---------------------------------------------------------
+   21. ALERTS
+   --------------------------------------------------------- */
+
+.alert {
+    transition:
+        transform 0.20s ease,
+        box-shadow 0.20s ease;
+}
+
+.alert:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ---------------------------------------------------------
+   22. FILE UPLOAD AREA
+   --------------------------------------------------------- */
+
+#datasetFile {
+    transition:
+        border-color 0.20s ease,
+        background-color 0.20s ease,
+        box-shadow 0.20s ease;
+}
+
+#datasetFile:hover {
+    border-color:
+        #166534;
+
+    background-color:
+        rgba(22, 101, 52, 0.025);
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ---------------------------------------------------------
+   23. UPLOAD STATUS
+   --------------------------------------------------------- */
+
+#uploadStatus {
+    transition:
+        transform 0.20s ease,
+        box-shadow 0.20s ease;
+}
+
+#uploadStatus:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 15px rgba(0, 0, 0, 0.07);
+}
+
+
+/* ---------------------------------------------------------
+   24. NAVIGATION ICON / TEXT
+   --------------------------------------------------------- */
+
+.nav-item span,
+.nav-item i {
+    transition:
+        transform 0.20s ease;
+}
+
+.nav-item:hover span,
+.nav-item:hover i {
+    transform: translateX(2px);
+}
+
+
+/* ---------------------------------------------------------
+   25. SMOOTH PAGE SECTION
+   --------------------------------------------------------- */
+
+.page-section {
+    animation:
+        dashboardFadeIn 0.30s ease;
+}
+
+@keyframes dashboardFadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ---------------------------------------------------------
+   26. ACCESSIBILITY
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+    }
+
+}

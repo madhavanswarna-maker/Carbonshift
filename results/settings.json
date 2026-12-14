@@ -1,0 +1,7 @@
+{
+    "carbon_aware_scheduling": true,
+    "cost_optimization": true,
+    "deadline_checking": true,
+    "carbon_weight": 0.7,
+    "cost_weight": 0.3
+}
